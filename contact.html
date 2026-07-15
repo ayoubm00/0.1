@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Mosa3ed</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* إضافة ستايل بسيط وحصري للـ Form ليتناسب مع ألوان الهوية */
+        .contact-input {
+            width: 100%; padding: 12px 20px; margin-bottom: 15px;
+            border: 1px solid #e2e8f0; border-radius: 8px; font-family: inherit;
+        }
+        .contact-input:focus { outline: 2px solid var(--primary-blue); }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo-container">
+                <a href="index.html#home" class="logo-link"><img src="logo.png" alt="Mosa3ed Logo" class="nav-logo"></a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html#home" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="index.html#services" class="nav-link">Services</a></li>
+                <li class="nav-item"><a href="pricing.html" class="nav-link">Pricing</a></li>
+                <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link active">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main style="padding-top: 90px;">
+        <section class="section">
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <h2>Get In Touch</h2>
+                    <p>Have any questions? We would love to hear from you.</p>
+                </div>
+
+                <div class="grid grid-4" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+                    <!-- Info Card -->
+                    <div class="feature-card" data-aos="fade-right">
+                        <div class="icon-box">📍</div>
+                        <h3>Our Office</h3>
+                        <p style="color: var(--text-muted);">Riyadh, Saudi Arabia</p>
+                        <p style="color: var(--text-muted); margin-top: 10px;">info@mosa3ed.com</p>
+                        <p style="color: var(--text-muted);">+966 123 456 789</p>
+                    </div>
+                    
+                    <!-- Form Card -->
+                    <div class="service-card" style="grid-column: span 2;" data-aos="fade-left">
+                        <form action="#" method="POST">
+                            <input type="text" placeholder="Your Name" class="contact-input" required>
+                            <input type="email" placeholder="Your Email" class="contact-input" required>
+                            <textarea placeholder="Your Message" class="contact-input" style="height: 120px; resize: none;" required></textarea>
+                            <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-bottom">
+            <div class="legal-links">
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms & Conditions</a>
+                <a href="cookies.html">Cookies</a>
+            </div>
+            <div class="copyright">&copy; 2026 Mosa3ed. All Rights Reserved.</div>
+        </div>
+    </footer>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init();</script>
+</body>
+</html>

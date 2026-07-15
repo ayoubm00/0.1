@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Plans | Mosa3ed</title>
+    
+    <!-- Google Fonts (Poppins) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* كود مخصص لصفحة الأسعار المستقلة لتأمين مسافة تحت الهيدر الثابت */
+        .pricing-page-main {
+            padding-top: 130px; 
+        }
+        /* تعديل شبكة الأسعار لتستوعب 3 خطط بشكل متناسق */
+        .pricing-grid-three {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        @media (max-width: 1024px) {
+            .pricing-grid-three {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Progress Bar -->
+    <div id="progress-bar"></div>
+
+    <!-- Header / Navbar -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo-container">
+                <a href="index.html#home" class="logo-link">
+                    <img src="logo.png" alt="Mosa3ed Logo" class="nav-logo">
+                </a>
+            </div>
+
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item"><a href="index.html#home" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="index.html#services" class="nav-link">Services</a></li>
+                <li class="nav-item"><a href="pricing.html" class="nav-link active">Pricing</a></li>
+                <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                <li class="nav-item mobile-btn"><a href="#register" class="btn btn-primary">Sign Up</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="#register" class="btn btn-primary desktop-btn">Sign Up</a>
+                <div class="hamburger" id="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="pricing-page-main">
+        <!-- Pricing Section -->
+        <section class="section bg-light" id="pricing">
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <h2>Choose the plan that works best for you</h2>
+                    <p>Choose the plan that works best for you, with upgrade options anytime</p>
+                </div>
+                <div class="pricing-grid-three">
+                    <!-- الخطة المجانية الجديدة -->
+                    <div class="pricing-card" data-aos="flip-right">
+                        <h3>Free Plan</h3>
+                        <div class="price">$0<span>/forever</span></div>
+                        <ul class="features-list">
+                            <li>Access to standard AI tools</li>
+                            <li>Community support</li>
+                            <li>500MB storage space</li>
+                        </ul>
+                        <a href="#" class="btn btn-outline btn-block">Get Started For Free</a>
+                    </div>
+                    
+                    <!-- الخطة الشهرية -->
+                    <div class="pricing-card" data-aos="flip-right" data-aos-delay="100">
+                        <h3>Monthly Plan</h3>
+                        <div class="price">$2.99<span>/month</span></div>
+                        <ul class="features-list">
+                            <li>Full access to free tools</li>
+                            <li>Basic technical support</li>
+                            <li>5GB storage space</li>
+                        </ul>
+                        <a href="#" class="btn btn-primary btn-block">Subscribe Now</a>
+                    </div>
+                    
+                    <!-- الخطة السنوية -->
+                    <div class="pricing-card featured" data-aos="flip-right" data-aos-delay="200">
+                        <div class="badge">Most Popular</div>
+                        <h3>Yearly Plan</h3>
+                        <div class="price">$29.99<span>/year</span></div>
+                        <ul class="features-list">
+                            <li>All Monthly features</li>
+                            <li>Priority VIP Support</li>
+                            <li>Unlimited storage space</li>
+                            <li>Early access to new features</li>
+                        </ul>
+                        <a href="#" class="btn btn-primary btn-block">Subscribe Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Accordion -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <h2>Frequently Asked Questions</h2>
+                    <p>Answers to the most common questions about Mosa3ed</p>
+                </div>
+                <div class="faq-list" data-aos="fade-up">
+                    <div class="faq-item">
+                        <button class="faq-question">What AI services are available?<span class="faq-toggle">+</span></button>
+                        <div class="faq-answer"><p>We offer a wide range of AI services such as text generation, image processing, and automated data analysis.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Can I try services before paying?<span class="faq-toggle">+</span></button>
+                        <div class="faq-answer"><p>Yes, we offer free plans for most basic tools so you can test the platform and build trust before subscribing.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">How do I contact technical support?<span class="faq-toggle">+</span></button>
+                        <div class="faq-answer"><p>You can contact our support team via the contact form on our site, email, or through live chat.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+   
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-shape">
+                <div class="shape-play"></div>
+            </div>
+
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html#home">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">AI Solutions</a></li>
+                        <li><a href="#">Graphic Design</a></li>
+                        <li><a href="#">Data Analysis</a></li>
+                        <li><a href="#">Cloud Services</a></li>
+                    </ul>
+                </div>
+              
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li>info@mosa3ed.com</li>
+                        <li>+966 123 456 789</li>
+                        <li>Riyadh, Saudi Arabia</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="legal-links">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms & Conditions</a>
+                    <a href="cookies.html">Cookies</a>
+                </div>
+                <div class="copyright">
+                    &copy; 2026 Mosa3ed. All Rights Reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="back-to-top" class="back-to-top">↑</button>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

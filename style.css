@@ -1,0 +1,922 @@
+/* --- Variables --- */
+:root {
+    --primary-blue: #0a4dc4;
+    --primary-orange: #f97316;
+    --primary-blue-hover: #083b96;
+    --primary-orange-hover: #ea580c;
+    --bg-light: #f8fafc;
+    --text-dark: #1e293b;
+    --text-muted: #64748b;
+    --white: #ffffff;
+    --shadow: 0 10px 30px -10px rgba(10, 77, 196, 0.08);
+    --shadow-hover: 0 20px 40px -10px rgba(10, 77, 196, 0.15);
+    --radius: 18px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--white);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- Progress Bar --- */
+#progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(to right, var(--primary-blue), var(--primary-orange));
+    width: 0%;
+    z-index: 10000;
+    transition: width 0.1s;
+}
+
+/* --- Buttons --- */
+.btn {
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary {
+    background-color: var(--primary-orange);
+    color: var(--white);
+    border-color: var(--primary-orange);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-orange-hover);
+    border-color: var(--primary-orange-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(249, 115, 22, 0.3);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--primary-blue);
+    border-color: var(--primary-blue);
+}
+
+.btn-outline:hover {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+.btn-block {
+    width: 100%;
+    text-align: center;
+}
+
+.btn-large {
+    padding: 16px 40px;
+    font-size: 1.1rem;
+}
+
+/* --- Header / Navbar --- */
+.header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    /* تحديد ارتفاع ثابت للهيدر حتى لا يتأثر بحجم الشعار */
+    height: 90px; 
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px; /* قمنا بإلغاء البادينج العلوي والسفلي والاعتماد على الارتفاع الكامل */
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative; /* مهم لضبط تموضع الشعار */
+}
+
+/* --- حاوية الشعار المنفصلة --- */
+.logo-container {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    position: relative;
+    height: 100%; /* تأخذ نفس ارتفاع النافبار */
+}
+
+.nav-logo {
+    /* الشعار الآن يخرج لأسفل بشكل أنيق دون تكبير الشريط بالكامل */
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%); /* لضمان توسيطه عمودياً */
+    height: 130px; /* يمكنك التحكم بالحجم من هنا (120px إلى 140px مناسبة جداً لتظل مريحة للعين) */
+    width: auto;
+    object-fit: contain;
+    display: block;
+    z-index: 1001; /* ليكون فوق أي عنصر آخر */
+}
+
+/* تنسيق الرابط المحيط بالشعار لضمان التوسيط الكامل */
+.logo-link {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    cursor: pointer;
+}
+
+/* إضافة تأثير بسيط عند تمرير الماوس (اختياري) */
+.logo-link:hover .nav-logo {
+    opacity: 0.9;
+    transform: translateY(-50%) scale(1.02); /* الحفاظ على الـ translateY الأساسي للموقع وتكبير خفيف */
+    transition: var(--transition);
+}
+
+/* --- بقية الكود للقائمة --- */
+.nav-menu {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.nav-link {
+    font-weight: 500;
+    color: var(--text-muted);
+    position: relative;
+    padding: 5px 0;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0; /* تم التغيير من right إلى left للغة الإنجليزية */
+    background-color: var(--primary-blue);
+    transition: var(--transition);
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--primary-blue);
+}
+
+.nav-link:hover::after, .nav-link.active::after {
+    width: 100%;
+}
+
+.mobile-btn { display: none; }
+.desktop-btn { display: inline-block; }
+
+/* --- Hamburger Menu --- */
+.hamburger {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.hamburger .bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: var(--text-dark);
+    border-radius: 10px;
+    transition: var(--transition);
+}
+
+.hamburger.active .bar:nth-child(1) { transform: rotate(45deg) translate(5px, 6px); }
+.hamburger.active .bar:nth-child(2) { opacity: 0; }
+.hamburger.active .bar:nth-child(3) { transform: rotate(-45deg) translate(5px, -6px); }
+
+/* --- Hero Section --- */
+.hero {
+    padding: 140px 0 80px;
+    position: relative;
+    overflow: hidden;
+    background: var(--white);
+}
+
+.hero-bg-shapes .shape {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(10, 77, 196, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.shape-1 { width: 600px; height: 600px; top: -200px; right: -200px; }
+.shape-2 { width: 400px; height: 400px; bottom: -100px; left: -100px; background: radial-gradient(circle, rgba(249, 115, 22, 0.05) 0%, transparent 70%); }
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+/* --- تحديث ألوان الشعار الدقيقة في المتغيرات --- */
+:root {
+    --primary-blue: #0b4ec5;    /* درجة الأزرق الملكي الصافية الموجودة في الشعار */
+    --primary-orange: #ff7300;  /* درجة البرتقالي الصريحة والمضيئة الموجودة في الشعار */
+    
+    /* بقية المتغيرات الأساسية الخاصة بموقعك */
+    --text-dark: #1e293b;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- تنسيق العنوان الرئيسي (Hero Title) --- */
+.hero-title {
+    font-size: 3.5rem; /* الحفاظ على الحجم الأصلي المتناسق للموقع */
+    font-weight: 100;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+/* السطر الأول: يأخذ طبقة اللون الأزرق الصافي الدقيق للشعار */
+.hero-title .logo-blue {
+    color: var(--primary-blue);
+    display: inline-block;
+}
+
+/* السطر الثاني: يأخذ طبقة اللون البرتقالي الصافي الدقيق للشعار */
+.hero-title .logo-orange {
+    color: var(--primary-orange);
+    display: inline-block;
+}
+
+.hero-title br { display: inline-block; }
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+    max-width: 90%;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+/* CSS Vector Graphic */
+.illustration-box {
+    width: 350px;
+    height: 350px;
+    position: relative;
+    margin: 0 auto;
+    background: rgba(10, 77, 196, 0.03);
+    border-radius: 40px;
+}
+
+.ill-play {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0; height: 0;
+    border-left: 120px solid var(--primary-blue);
+    border-top: 70px solid transparent;
+    border-bottom: 70px solid transparent;
+    filter: drop-shadow(0 10px 20px rgba(10, 77, 196, 0.2));
+}
+
+
+.ill-corner {
+    position: absolute;
+    width: 60px; height: 60px;
+    border: 6px solid var(--primary-blue);
+    border-radius: 8px;
+}
+.ill-corner.c1 { top: 20px; left: 20px; border-right: none; border-bottom: none; }
+.ill-corner.c2 { top: 20px; right: 20px; border-left: none; border-bottom: none; border-color: var(--primary-orange); }
+.ill-corner.c3 { bottom: 20px; right: 20px; border-left: none; border-top: none; }
+.ill-corner.c4 { bottom: 20px; left: 20px; border-right: none; border-top: none; border-color: var(--primary-orange); }
+
+/* --- Sections --- */
+.section {
+    padding: 80px 0;
+}
+
+.bg-light { background-color: var(--bg-light); }
+
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-header h2 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    color: var(--text-dark);
+}
+
+.section-header p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+/* --- Cards Grid --- */
+.grid {
+    display: grid;
+    gap: 30px;
+}
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+/* Feature Cards */
+.feature-card {
+    text-align: center;
+    padding: 30px;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-hover);
+}
+
+.icon-box {
+    width: 70px; height: 70px;
+    background: rgba(10, 77, 196, 0.1);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    margin: 0 auto 15px;
+    color: var(--primary-blue);
+}
+
+/* Service Cards */
+.service-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    position: relative;
+    transition: var(--transition);
+}
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-hover);
+}
+.service-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    display: block;
+}
+.service-card h3 { margin-bottom: 10px; }
+.service-card p { color: var(--text-muted); margin-bottom: 20px; font-size: 0.95rem; }
+.service-link {
+    color: var(--primary-blue);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+.service-link:hover { color: var(--primary-orange); }
+
+/* --- Steps Timeline --- */
+.steps-timeline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    position: relative;
+}
+.steps-timeline::before {
+    content: '';
+    position: absolute;
+    top: 30px; left: 15%; right: 15%;
+    height: 2px;
+    background: #e2e8f0;
+    z-index: 1;
+}
+.step-item {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+.step-number {
+    width: 60px; height: 60px;
+    background: var(--white);
+    border: 3px solid var(--primary-blue);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    color: var(--primary-blue);
+    margin: 0 auto 15px;
+    font-size: 1.2rem;
+}
+.step-item:hover .step-number { background: var(--primary-blue); color: var(--white); transition: var(--transition); }
+.step-item h4 { margin-bottom: 5px; }
+.step-item p { font-size: 0.9rem; color: var(--text-muted); }
+
+/* --- Stats Section --- */
+.stat-section {
+    background: linear-gradient(135deg, var(--primary-blue), #002b70);
+    color: var(--white);
+}
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    text-align: center;
+}
+.stat-box h3 { font-size: 3rem; font-weight: 700; margin-bottom: 5px; }
+.stat-box p { opacity: 0.8; font-size: 1.1rem; }
+
+/* --- Pricing --- */
+.pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+.pricing-card {
+    background: var(--white);
+    padding: 40px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+    position: relative;
+    transition: var(--transition);
+}
+.pricing-card.featured {
+    border: 2px solid var(--primary-orange);
+    transform: scale(1.02);
+}
+.pricing-card.featured .badge {
+    position: absolute;
+    top: -15px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--primary-orange);
+    color: white;
+    padding: 5px 20px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+.pricing-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+.pricing-card h3 { font-size: 1.5rem; margin-bottom: 15px; }
+.price { font-size: 2.5rem; font-weight: 700; color: var(--primary-blue); margin-bottom: 20px; }
+.price span { font-size: 1rem; color: var(--text-muted); font-weight: 400; }
+.features-list { text-align: left; margin-bottom: 30px; } /* تم تغيير المحاذاة لليسار */
+.features-list li { margin-bottom: 10px; color: var(--text-muted); position: relative; padding-left: 20px; } /* تم تغيير padding right إلى left */
+.features-list li::before { content: '✓'; position: absolute; left: 0; color: var(--primary-orange); font-weight: bold; } /* تم تغيير right إلى left */
+
+/* --- Testimonials --- */
+.testimonial-card {
+    background: var(--white);
+    padding: 40px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+    margin: 20px 10px;
+}
+.review-text {
+    font-style: italic;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+.user-info { display: flex; justify-content: center; align-items: center; gap: 15px; }
+.user-avatar {
+    width: 50px; height: 50px;
+    background: rgba(10, 77, 196, 0.2);
+    border-radius: 50%;
+}
+.user-details h4 { font-size: 1rem; margin-bottom: 0; }
+.user-details span { font-size: 0.8rem; color: var(--text-muted); }
+.swiper-pagination-bullet-active { background: var(--primary-orange) !important; }
+
+/* --- FAQ --- */
+.faq-list { max-width: 800px; margin: 0 auto; }
+.faq-item {
+    background: var(--white);
+    margin-bottom: 15px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+.faq-question {
+    width: 100%;
+    padding: 20px;
+    background: transparent;
+    border: none;
+    text-align: left; /* تم التغيير من right إلى left */
+    font-size: 1.05rem;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    color: var(--text-dark);
+}
+.faq-toggle { font-size: 1.5rem; color: var(--primary-orange); }
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    padding: 0 20px;
+    color: var(--text-muted);
+}
+.faq-item.active .faq-answer { max-height: 150px; padding: 0 20px 20px; }
+.faq-item.active .faq-toggle { transform: rotate(45deg); }
+
+/* --- CTA --- */
+.cta-section {
+    background: var(--primary-blue);
+    padding: 100px 0;
+    text-align: center;
+    color: white;
+}
+.cta-section h2 { font-size: 3rem; margin-bottom: 15px; }
+.cta-section p { max-width: 600px; margin: 0 auto 30px; opacity: 0.9; font-size: 1.1rem; }
+.cta-section .btn-primary {
+    background: var(--white);
+    color: var(--primary-blue);
+}
+.cta-section .btn-primary:hover { background: #f1f5f9; color: var(--primary-blue); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+
+/* --- Footer --- */
+footer {
+    background: #0f172a;
+    color: #94a3b8;
+    padding: 60px 0 20px;
+    position: relative;
+    overflow: hidden;
+}
+.footer-shape {
+    position: absolute;
+    top: -100px; right: -100px;
+    opacity: 0.05;
+    width: 300px; height: 300px;
+}
+.shape-play {
+    width: 0; height: 0;
+    border-left: 300px solid var(--white);
+    border-top: 150px solid transparent;
+    border-bottom: 150px solid transparent;
+}
+.footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; margin-bottom: 40px; }
+.footer-col h4 { color: white; margin-bottom: 20px; }
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a:hover { color: var(--primary-orange); }
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+.legal-links { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; font-size: 0.8rem; }
+.legal-links a:hover { color: var(--white); }
+
+/* --- Back to Top Button --- */
+.back-to-top {
+    position: fixed;
+    bottom: 30px; right: 30px;
+    width: 50px; height: 50px;
+    background: var(--primary-blue);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+    box-shadow: 0 5px 15px rgba(10, 77, 196, 0.3);
+    z-index: 999;
+}
+.back-to-top.visible { opacity: 1; visibility: visible; }
+.back-to-top:hover { background: var(--primary-orange); transform: translateY(-3px); }
+
+/* --- Responsive --- */
+@media (max-width: 1024px) {
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .steps-timeline { grid-template-columns: repeat(2, 1fr); }
+    .steps-timeline::before { display: none; }
+    .hero-content { grid-template-columns: 1fr; text-align: center; }
+    .hero-graphic { order: -1; }
+    .hero-title br { display: none; }
+    .hero-subtitle { max-width: 100%; }
+    .hero-buttons { justify-content: center; }
+    .illustration-box { width: 250px; height: 250px; }
+    .ill-play { border-left-width: 50px; border-top-width: 30px; border-bottom-width: 30px; }
+}
+@media (max-width: 768px) {
+    .nav-menu {
+        position: fixed;
+        left: -100%; 
+        top: 0;
+        flex-direction: column;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(10px);
+        width: 100%;
+        height: 100vh;
+        justify-content: center;
+        gap: 30px;
+        transition: 0.4s ease-in-out;
+        z-index: 999;
+    }
+    
+    /* تعديل بسيط لضمان عدم اختفاء اللوجو أو تداخله في الموبايل */
+    .nav-logo {
+        height: 90px; /* تصغير حجم اللوجو قليلاً في الهواتف ليتناسب مع الشاشات الصغيرة */
+    }
+    
+    .nav-menu.active {
+        left: 0; 
+    }
+    .hamburger { display: flex; z-index: 1000; }
+    .desktop-btn { display: none; }
+    .mobile-btn { display: block; }
+    
+    .grid-4 { grid-template-columns: 1fr; }
+    .stat-grid { grid-template-columns: repeat(2, 1fr); }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .pricing-card.featured { transform: scale(1); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .legal-links { flex-direction: column; align-items: center; }
+    
+    .hero { padding: 130px 0 50px; } /* زيادة البادينج العلوي قليلاً في الموبايل */
+    .hero-title { font-size: 2.5rem; }
+}
+/* --- خلفية صفحة التسجيل والدخول --- */
+.auth-body {
+    background-color: #f8fafc; /* تطابق لون الـ bg-light */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+/* --- حاوية التوسيط والشعار --- */
+.auth-container {
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* الشعار في أعلى ووسط الصفحة */
+.auth-logo {
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.auth-logo-img {
+    height: 200px; /* نفس مقاس الشعار المحدد في الهيدر الأساسي للموقع */
+    width: auto;
+    object-fit: contain;
+    transition: all 0.3s ease;
+}
+
+.auth-logo-img:hover {
+    transform: scale(1.05);
+}
+
+/* --- بطاقة النموذج (Card) --- */
+.auth-card {
+    background: #ffffff;
+    width: 100%;
+    padding: 40px;
+    border-radius: 24px; /* زوايا منحنية مريحة للعين */
+    box-shadow: 0 15px 35px rgba(10, 77, 196, 0.05); /* ظلال خفيفة مطابقة للهوية */
+    border: 1px solid rgba(10, 77, 196, 0.05);
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-header h2 {
+    font-size: 1.8rem;
+    color: #1e293b;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.auth-header p {
+    color: #64748b;
+    font-size: 0.95rem;
+}
+
+/* --- زر تسجيل الدخول بواسطة Google --- */
+.social-auth {
+    margin-bottom: 25px;
+}
+
+.btn-google-auth {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 20px;
+    border-radius: 50px;
+    border: 1px solid #cbd5e1;
+    background-color: #ffffff;
+    color: #1e293b;
+    font-weight: 600;
+    font-size: 0.95rem;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-google-auth:hover {
+    background-color: #f1f5f9;
+    border-color: #0b4ec5; /* يتوهج باللون الأزرق المعتمد لديك عند التحويم */
+    box-shadow: 0 4px 12px rgba(10, 77, 196, 0.08);
+}
+
+.google-icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* --- خط فاصل بين جوجل والايميل --- */
+.auth-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 25px 0;
+    color: #94a3b8;
+    font-size: 0.85rem;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.auth-divider:not(:empty)::before {
+    margin-right: .5em;
+}
+
+.auth-divider:not(:empty)::after {
+    margin-left: .5em;
+}
+
+/* --- حقول الإدخال والفورم --- */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left; /* متناسق مع لغة الموقع */
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.label-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group input[type="text"] {
+    width: 100%;
+    padding: 14px 20px;
+    border-radius: 12px;
+    border: 1.5px solid #e2e8f0;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    color: #1e293b;
+    transition: all 0.3s ease;
+    background-color: #f8fafc;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #0b4ec5; /* يتغير لونه للأزرق عند الكتابة */
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(11, 78, 197, 0.1);
+}
+
+/* --- خيار تذكرني / الشروط --- */
+.checkbox-group {
+    flex-direction: row !important;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 1.5px solid #cbd5e1;
+    accent-color: #ff7300; /* البرتقالي الخاص بـ Mosa3ed */
+    cursor: pointer;
+}
+
+.checkbox-group label {
+    font-size: 0.88rem;
+    color: #64748b;
+    font-weight: 400;
+    user-select: none;
+    cursor: pointer;
+}
+
+.checkbox-group a,
+.forgot-password-link {
+    color: #0b4ec5;
+    font-weight: 500;
+    font-size: 0.85rem;
+    transition: color 0.3s ease;
+}
+
+.checkbox-group a:hover,
+.forgot-password-link:hover {
+    color: #ff7300;
+}
+
+/* --- تذييل البطاقة (رابط التبديل) --- */
+.auth-footer {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+.auth-footer a {
+    color: #ff7300; /* البرتقالي لإبراز روابط التبديل */
+    font-weight: 600;
+}
+
+.auth-footer a:hover {
+    color: #0b4ec5;
+    text-decoration: underline;
+}
+
+/* --- المتجاوبية مع الشاشات الصغيرة جداً --- */
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 30px 20px;
+    }
+    
+    .auth-logo-img {
+        height: 100px; /* تصغير الشعار قليلاً في الهواتف */
+    }
+}

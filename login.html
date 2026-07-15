@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mosa3ed - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+    <style>
+        /* ستايل مخصص لجعل زر غوغل الافتراضي يغطي الزر المصمم بالكامل بشكل شفاف */
+        .social-auth {
+            position: relative;
+            overflow: hidden;
+        }
+        .hidden-google-trigger {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.01;
+            overflow: hidden;
+            cursor: pointer;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="auth-body">
+
+    <div id="progress-bar"></div>
+
+    <div class="auth-container" data-aos="fade-up" data-aos-duration="1000">
+        <div class="auth-logo">
+            <a href="index.html">
+                <img src="logo.png" alt="Mosa3ed Logo" class="auth-logo-img">
+            </a>
+        </div>
+
+        <div class="auth-card">
+            <div class="auth-header">
+                <h2>Welcome Back!</h2>
+                <p>Log in to access your Mosa3ed workspace</p>
+            </div>
+
+            <div class="social-auth">
+                <button type="button" class="btn-google-auth" id="google-login-btn">
+                    <img src="https://fonts.gstatic.com/s/i/productlogos/googleg/v6/24px.svg" alt="Google Logo" class="google-icon">
+                    Continue with Google
+                </button>
+
+                <div class="hidden-google-trigger">
+                    <div id="g_id_onload"
+                         data-client_id="1060601118524-oo859hif4gq3iql71qjpb6mfkua2ugp0.apps.googleusercontent.com"
+                         data-callback="handleCredentialResponse">
+                    </div>
+                    <div class="g_id_signin" data-type="standard" data-width="400"></div>
+                </div>
+            </div>
+
+            <div class="auth-divider">
+                <span>or use email</span>
+            </div>
+
+            <form action="#" method="POST" class="auth-form">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="name@example.com" required autocomplete="email">
+                </div>
+
+                <div class="form-group">
+                    <div class="label-wrapper">
+                        <label for="password">Password</label>
+                        <a href="#" class="forgot-password-link">Forgot Password?</a>
+                    </div>
+                    <input type="password" id="password" name="password" placeholder="••••••••" required>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="remember" name="remember">
+                    <label for="remember">Keep me logged in</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block btn-large ripple">Sign In</button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="register.html">Sign Up Free</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+
+        // دالة فك تشفير البيانات الآمنة القادمة من جوجل (JWT)
+        function parseJwt(token) {
+            try {
+                var base64Url = token.split('.')[1];
+                var base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+                var jsonPayload = decodeURIComponent(window.atob(base64).split('').map(function(c) {
+                    return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+                }).join(''));
+                return JSON.parse(jsonPayload);
+            } catch (error) {
+                console.error("JWT Parsing Error:", error);
+                return null;
+            }
+        }
+
+        // معالجة استجابة جوجل بعد تسجيل دخول المستخدم بنجاح
+        function handleCredentialResponse(response) {
+            const userData = parseJwt(response.credential);
+            if (userData) {
+                console.log("Google User Data (Login):", userData);
+                alert("Welcome back, " + userData.name + "!");
+                // هنا يمكنك إرسال التوكن إلى الخادم الخلفي الخاص بك
+            }
+        }
+    </script>
+</body>
+</html>
