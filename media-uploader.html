@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Uploader - Mosa3ed | Everything you need in one place</title>
+    
+    <!-- SEO Meta -->
+    <meta name="description" content="Convert your images and videos into direct cloud links instantly with Mosa3ed.">
+    
+    <!-- Google Fonts (Poppins) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Main Website CSS -->
+    <link rel="stylesheet" href="style.css">
+    <style>/* --- تنسيقات خاصة بصفحة تحويل الميديا فقط --- */
+
+        /* 1. التوصيط الكامل للعنوان والنص العلوي */
+        .hero-service .hero-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .hero-service .hero-title {
+            text-align: center;
+            width: 100%;
+        }
+        
+        .hero-service .hero-subtitle {
+            text-align: center;
+            max-width: 600px;
+            margin: 15px auto 0 auto;
+        }
+        
+        /* 2. تحسين شكل أزرار الاختيار (Convert Image / Convert Video) */
+        .uploader-type-selector {
+            background: #f1f5f9;
+            padding: 6px;
+            border-radius: 50px;
+            display: inline-flex !important;
+            gap: 6px;
+        }
+        
+        .uploader-type-selector .service-type-btn {
+            border-radius: 40px !important;
+            padding: 10px 24px !important;
+            font-size: 0.95rem !important;
+            font-weight: 600 !important;
+            border: none !important;
+            transition: all 0.3s ease !important;
+            box-shadow: none !important;
+        }
+        
+        /* الزر غير النشط */
+        .uploader-type-selector .service-type-btn.btn-outline {
+            background: transparent !important;
+            color: #64748b !important;
+        }
+        
+        .uploader-type-selector .service-type-btn.btn-outline:hover {
+            color: #2563eb !important;
+            background: rgba(37, 99, 235, 0.08) !important;
+        }
+        
+        /* الزر النشط */
+        .uploader-type-selector .service-type-btn.active {
+            background: #2563eb !important; /* أزرق موحد يتناسق مع الهوية */
+            color: #ffffff !important;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25) !important;
+        }
+        
+        /* 3. تحسين زر التحويل الرئيسي (Convert File Now) */
+        #uploadFileBtn {
+            border-radius: 12px !important; /* زوايا منحنية أنيقة بدلاً من البيضاوية الحادة */
+            padding: 14px 20px !important;
+            font-weight: 600 !important;
+            letter-spacing: 0.3px;
+            box-shadow: 0 4px 14px rgba(249, 115, 22, 0.3) !important;
+            transition: all 0.3s ease !important;
+        }
+        
+        #uploadFileBtn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(249, 115, 22, 0.4) !important;
+        }</style>
+</head>
+<body>
+
+    <!-- Progress Bar -->
+    <div id="progress-bar"></div>
+
+    <!-- Header / Navbar -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo-container">
+                <a href="index.html#home" class="logo-link">
+                    <img src="logo.png" alt="Mosa3ed Logo" class="nav-logo">
+                </a>
+            </div>
+
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item"><a href="index.html#home" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="pricing.html" class="nav-link">Pricing</a></li>
+                <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                <li class="nav-item mobile-btn"><a href="register.html" class="btn btn-primary">Sign Up</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="register.html" class="btn btn-primary desktop-btn">Sign Up</a>
+                <div class="hamburger" id="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero hero-service">
+            <div class="hero-bg-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+            </div>
+            <div class="container hero-content">
+                <div class="hero-text text-center" data-aos="fade-up" style="width: 100%; text-align: center;">
+                    <h1 class="hero-title">
+                        <span class="logo-blue">Convert Media </span>
+                        <span class="logo-orange">to Direct Links</span>
+                    </h1>
+                    <p class="hero-subtitle" style="margin: 0 auto 20px auto;">Upload your images and videos securely and get instant cloud links to share anywhere.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Service Tool Section -->
+        <section class="section">
+            <div class="container">
+                <div class="service-card media-uploader-card" data-aos="fade-up" style="max-width: 700px; margin: 0 auto; text-align: center;">
+                    
+                    <!-- Service Selector Buttons -->
+                    <div class="uploader-type-selector" style="display: flex; gap: 10px; justify-content: center; margin-bottom: 25px;">
+                        <button type="button" class="btn btn-primary service-type-btn active" data-service="image">
+                            <i class="fa-solid fa-image"></i> Convert Image
+                        </button>
+                        <button type="button" class="btn btn-outline service-type-btn" data-service="video">
+                            <i class="fa-solid fa-video"></i> Convert Video
+                        </button>
+                    </div>
+
+                    <!-- Drop Zone Area -->
+                    <div class="file-drop-box" id="fileDropArea" style="border: 2px dashed #2563eb; border-radius: 12px; padding: 30px; cursor: pointer; background: rgba(37, 99, 235, 0.03); transition: all 0.3s ease;">
+                        <div class="drop-icon" style="font-size: 2.5rem; color: #2563eb; margin-bottom: 10px;">
+                            <i class="fa-solid fa-cloud-arrow-up" id="uploadIcon"></i>
+                        </div>
+                        <h4 id="fileDropText">Drag and drop file here or click to browse</h4>
+                        <p id="fileTypeHint" class="text-muted" style="font-size: 0.85rem; margin-top: 5px;">JPG, PNG, GIF, WebP (Up to 5MB)</p>
+                        
+                        <!-- Media Preview Container -->
+                        <div id="previewContainer" style="display: none; margin-top: 15px; position: relative;">
+                            <button type="button" id="btnRemoveFile" class="btn btn-danger" style="position: absolute; top: 5px; right: 5px; border-radius: 50%; width: 30px; height: 30px; padding: 0; display: flex; align-items: center; justify-content: center; z-index: 5;">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                            <img id="imagePreview" style="max-width: 100%; max-height: 250px; border-radius: 8px; display: none;" alt="Preview">
+                            <video id="videoPreview" controls style="max-width: 100%; max-height: 250px; border-radius: 8px; display: none;"></video>
+                        </div>
+                        
+                        <div id="fileInfo" style="display: none; margin-top: 10px; font-weight: bold; color: #2563eb;"></div>
+                    </div>
+
+                    <input type="file" id="fileInput" class="hidden" accept="image/*" style="display: none;">
+
+                    <!-- Action Button -->
+                    <button id="uploadFileBtn" class="btn btn-primary btn-block" style="width: 100%; margin-top: 20px; font-size: 1.1rem;" disabled>
+                        <i class="fa-solid fa-paper-plane"></i> Convert File Now
+                    </button>
+
+                    <!-- Progress & Status -->
+                    <div id="progressBar" style="display: none; width: 100%; height: 8px; background: #e2e8f0; border-radius: 10px; overflow: hidden; margin-top: 15px;">
+                        <div id="progressBarFill" style="width: 0%; height: 100%; background: #2563eb; transition: width 0.2s;"></div>
+                    </div>
+                    <div id="speedInfo" style="display: none; font-size: 0.85rem; color: #64748b; margin-top: 5px;"></div>
+                    <div id="errorMessage" style="display: none; color: #ef4444; background: rgba(239, 68, 68, 0.1); padding: 10px; border-radius: 8px; margin-top: 15px; font-size: 0.9rem;"></div>
+
+                    <!-- Upload Result Section -->
+                    <div id="resultGroup" style="display: none; margin-top: 25px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
+                        <div style="color: #10b981; margin-bottom: 10px; font-weight: bold;">
+                            <i class="fa-solid fa-circle-check" style="font-size: 1.5rem;"></i>
+                            <p style="margin-top: 5px;">File uploaded and converted successfully!</p>
+                        </div>
+                        
+                        <div id="generatedUrl" style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 12px; border-radius: 8px; word-break: break-all; font-family: monospace; font-size: 0.9rem; margin-bottom: 15px; direction: ltr; text-align: left;"></div>
+                        
+                        <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                            <button id="copyBtn" class="btn btn-outline">
+                                <i class="fa-solid fa-copy"></i> Copy Link
+                            </button>
+                            <button id="openLinkBtn" class="btn btn-primary">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Link
+                            </button>
+                        </div>
+                        
+                    
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- How to Get Started Section -->
+        <section class="section bg-light">
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <h2>How It Works</h2>
+                    <p>Convert your media files into shareable links in 3 simple steps</p>
+                </div>
+                <div class="steps-timeline">
+                    <div class="step-item" data-aos="fade-right">
+                        <div class="step-number">01</div>
+                        <h4>Select Media</h4>
+                        <p>Choose your file type (image or video) and upload it from your device.</p>
+                    </div>
+                    <div class="step-item" data-aos="fade-up">
+                        <div class="step-number">02</div>
+                        <h4>Cloud Processing</h4>
+                        <p>Click convert to securely upload and process your file via Cloudflare R2.</p>
+                    </div>
+                    <div class="step-item" data-aos="fade-left">
+                        <div class="step-number">03</div>
+                        <h4>Get Your Link</h4>
+                        <p>Copy your direct cloud link and use it anywhere instantly.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="section" id="faq">
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <h2>Frequently Asked Questions</h2>
+                    <p>Everything you need to know about converted media links</p>
+                </div>
+                <div class="faq-list" data-aos="fade-up" style="max-width: 800px; margin: 0 auto;">
+                    <div class="faq-item">
+                        <button class="faq-question">How long do direct links remain active?<span class="faq-toggle">+</span></button>
+                        <div class="faq-answer"><p>Generated links are permanent under standard usage unless removal is requested or terms are violated.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">What happens if I reach the daily free limit?<span class="faq-toggle">+</span></button>
+                        <div class="faq-answer"><p>You will receive a notification regarding the daily limit (10 images or 5 videos). You can try again tomorrow or upgrade your account.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Are my uploaded files safe and secure?<span class="faq-toggle">+</span></button>
+                        <div class="faq-answer"><p>Yes, all uploads are encrypted and hosted on high-performance Cloudflare R2 servers for max security and speed.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-shape">
+                <div class="shape-play"></div>
+            </div>
+
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html#home">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="media-uploader.html">Media Link Converter</a></li>
+                        <li><a href="#">AI Solutions</a></li>
+                        <li><a href="#">Graphic Design</a></li>
+                        <li><a href="#">Data Analysis</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li>info@mosa3ed.com</li>
+                        <li>+966 123 456 789</li>
+                        <li>Riyadh, Saudi Arabia</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="legal-links">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms & Conditions</a>
+                    <a href="cookies.html">Cookies</a>
+                </div>
+                <div class="copyright">
+                    &copy; 2026 Mosa3ed. All Rights Reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="back-to-top" class="back-to-top">↑</button>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+    <!-- Separate JS file for this service -->
+    <script src="media-uploader.js"></script>
+</body>
+</html>
